@@ -1,107 +1,130 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Как ты?</title>
+    <meta name="theme-color" content="#0b0f17">
+    
+    <!-- Настройки для запуска как приложение (PWA) -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Как ты?">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#8b5cf6">
-    
-    <link rel="manifest" href="data:application/manifest+json,{'name':'Как ты?','short_name':'Как ты?','start_url':'.','display':'standalone','background_color':'#8b5cf6','theme_color':'#8b5cf6'}">
-    
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%238b5cf6'/%3E%3Ctext x='256' y='360' font-size='280' text-anchor='middle' fill='white' font-family='Arial'%3E🧠%3C/text%3E%3C/svg%3E">
+
+    <!-- Иконка приложения (Тёмный фон + неоновая молния ⚡) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%230b0f17'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' font-size='55'>⚡</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%230b0f17'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' font-size='55'>⚡</text></svg>">
+
+    <!-- Встроенный манифест приложения -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Как ты?","short_name":"Как ты?","start_url":".","display":"standalone","background_color":"#0b0f17","theme_color":"#0b0f17","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2228%22 fill=%22%230b0f17%22/><text x=%2250%25%22 y=%2262%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2255%22>⚡</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}'>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: linear-gradient(135deg, #e8f4f8 0%, #f0e6ff 100%); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: env(safe-area-inset-top) 12px 12px 12px; }
-        .app-container { width: 100%; max-width: 420px; margin: 0 auto; padding-top: 20px; }
-        .card { background: rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 20px 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.08), 0 8px 20px rgba(139,92,246,0.1); animation: fadeIn 0.4s; border: 1px solid rgba(255,255,255,0.5); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .tabs { display: flex; gap: 4px; margin-bottom: 20px; background: rgba(240,240,240,0.5); padding: 6px; border-radius: 20px; }
-        .tab { flex: 1; padding: 8px 2px; text-align: center; font-size: 10px; font-weight: 600; color: #888; cursor: pointer; border-radius: 14px; transition: all 0.2s; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .tab span { font-size: 18px; }
-        .tab.active { background: white; color: #8b5cf6; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        :root {
+            --bg-main: #0b0f17;
+            --card-bg: rgba(22, 29, 43, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-primary: #a3e635; /* Неоновый салатовый */
+            --accent-glow: rgba(163, 230, 53, 0.25);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+        }
 
-        .greeting-section { margin-bottom: 16px; }
-        .date-badge { font-size: 14px; color: #8b5cf6; margin-bottom: 8px; font-weight: 500; }
-        h1 { font-size: 24px; margin-bottom: 6px; color: #1a1a1a; font-weight: 700; }
-        h2 { font-size: 20px; margin-bottom: 16px; color: #1a1a1a; font-weight: 650; }
-        .subhead { color: #666; font-size: 15px; margin-bottom: 16px; }
-        .mood-picker { display: flex; gap: 8px; justify-content: space-between; margin: 16px 0 20px; }
-        .mood-btn { background: white; border: 2px solid #e8e0f7; border-radius: 20px; padding: 16px 0; font-size: 34px; flex: 1; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.02); display: flex; justify-content: center; align-items: center; line-height: 1; }
-        .mood-btn.selected { border-color: #8b5cf6; background: #f3e8ff; box-shadow: 0 8px 20px rgba(139,92,246,0.15); transform: scale(1.02); }
-        .mood-calendar { background: rgba(248,249,250,0.7); border-radius: 20px; padding: 16px 12px; margin: 8px 0 16px; border: 1px solid rgba(255,255,255,0.8); }
-        .calendar-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 14px; color: #555; font-weight: 500; }
-        .week-grid { display: flex; justify-content: space-around; gap: 4px; }
-        .day-cell { text-align: center; flex: 1; }
-        .day-name { font-size: 11px; color: #888; margin-bottom: 6px; }
-        .day-mood { width: 44px; height: 44px; margin: 0 auto; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: white; border: 1.5px solid #e8e0f7; position: relative; }
-        .day-mood.filled-green { background: #e8f5e9; border-color: #81c784; }
-        .day-mood.filled-yellow { background: #fff8e1; border-color: #ffd54f; }
-        .day-mood.filled-gray { background: #f3f4f6; border-color: #b0bec5; }
-        .day-mood.filled-red { background: #ffebee; border-color: #ef9a9a; }
-        .day-mood.empty { background: white; border-color: #e0e0e0; color: #ccc; }
-        .day-note-indicator { position: absolute; bottom: -2px; right: -2px; width: 10px; height: 10px; background: #8b5cf6; border-radius: 50%; border: 2px solid white; }
-        .streak-container { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 20px; }
-        .streak-badge { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: white; padding: 8px 18px; border-radius: 40px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 6px 14px rgba(139,92,246,0.25); }
-        .trend-indicator { display: flex; align-items: center; gap: 4px; font-size: 14px; color: #555; background: rgba(240,240,240,0.7); padding: 6px 16px; border-radius: 40px; }
-        .trend-up { color: #10b981; }
-        .trend-down { color: #ef4444; }
-        .trend-stable { color: #f59e0b; }
-        .btn { width: 100%; padding: 16px; border: none; border-radius: 18px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
-        .btn-primary { background: #8b5cf6; color: white; box-shadow: 0 8px 20px rgba(139,92,246,0.25); }
-        .btn-outline { background: white; border: 1.5px solid #e8e0f7; color: #1a1a1a; }
-        .btn-success { background: #10b981; color: white; }
-        .divider { margin: 24px 0 20px; border-top: 1.5px solid rgba(0,0,0,0.05); }
-        .context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
-        .context-card { background: white; padding: 16px 8px; border-radius: 18px; text-align: center; font-size: 14px; font-weight: 500; border: 1.5px solid #f0e6ff; cursor: pointer; line-height: 1.3; }
-        .coping-card { background: white; border-radius: 24px; padding: 24px 20px; margin: 20px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(139,92,246,0.1); }
-        .coping-section { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; }
-        .coping-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .coping-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #8b5cf6; font-weight: 600; margin-bottom: 8px; }
-        .coping-content { font-size: 16px; line-height: 1.5; color: #1a1a1a; }
-        .coping-quote { background: #faf5ff; padding: 16px; border-radius: 16px; font-style: italic; border-left: 4px solid #8b5cf6; }
-        .expert-badge { display: inline-block; background: #f0e6ff; color: #6d28d9; padding: 4px 12px; border-radius: 30px; font-size: 12px; font-weight: 500; margin-top: 12px; }
-        .journal-note-section { background: #faf5ff; border-radius: 20px; padding: 20px; margin: 20px 0; }
-        textarea { width: 100%; padding: 16px; border-radius: 16px; border: 1.5px solid #e8e0f7; font-size: 15px; margin: 12px 0; resize: vertical; font-family: inherit; background: white; }
-        .month-heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 20px 0; }
-        .heatmap-cell { aspect-ratio: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; background: white; border: 1.5px solid #f0e6ff; position: relative; }
-        .heatmap-cell.filled-green { background: #e8f5e9; border-color: #81c784; }
-        .heatmap-cell.filled-yellow { background: #fff8e1; border-color: #ffd54f; }
-        .heatmap-cell.filled-gray { background: #f3f4f6; border-color: #b0bec5; }
-        .heatmap-cell.filled-red { background: #ffebee; border-color: #ef9a9a; }
-        .test-question { font-size: 18px; font-weight: 600; margin-bottom: 24px; line-height: 1.4; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg-main); 
+            color: var(--text-main);
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-start; 
+            padding: env(safe-area-inset-top) 12px 12px 12px; 
+        }
+
+        .app-container { width: 100%; max-width: 420px; margin: 0 auto; padding-top: 10px; }
+        
+        .card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(12px);
+            border-radius: 24px; 
+            padding: 24px 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); 
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+            border: 1px solid var(--border-color); 
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .tabs { display: flex; gap: 6px; margin-bottom: 20px; background: rgba(255,255,255,0.03); padding: 4px; border-radius: 16px; border: 1px solid var(--border-color); }
+        .tab { flex: 1; padding: 10px 4px; text-align: center; font-size: 11px; font-weight: 600; color: var(--text-sub); cursor: pointer; border-radius: 12px; transition: all 0.2s; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .tab span { font-size: 18px; }
+        .tab.active { background: var(--accent-primary); color: #000; font-weight: 700; box-shadow: 0 0 15px var(--accent-glow); }
+
+        .date-badge { font-size: 12px; color: var(--accent-primary); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+        h1 { font-size: 24px; margin-bottom: 16px; color: var(--text-main); font-weight: 700; letter-spacing: -0.5px; }
+        h2 { font-size: 20px; margin-bottom: 16px; color: var(--text-main); font-weight: 700; }
+        .subhead { color: var(--text-sub); font-size: 14px; margin-bottom: 20px; line-height: 1.4; }
+
+        .mood-picker { display: flex; gap: 8px; justify-content: space-between; margin: 12px 0 18px; }
+        .mood-btn { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px 0; font-size: 28px; flex: 1; cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; }
+        .mood-btn.selected { border-color: var(--accent-primary); background: rgba(163, 230, 53, 0.1); box-shadow: 0 0 12px var(--accent-glow); transform: translateY(-2px); }
+
+        .btn { width: 100%; padding: 16px; border: none; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-bottom: 12px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-primary { background: var(--accent-primary); color: #000; box-shadow: 0 0 20px var(--accent-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
+        .btn-telegram { background: #229ED9; color: white; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 10px 14px; display: inline-flex; justify-content: center; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+
+        .context-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 16px 0; }
+        .context-card { background: rgba(255,255,255,0.02); padding: 16px; border-radius: 16px; font-size: 14px; font-weight: 600; border: 1px solid var(--border-color); cursor: pointer; color: var(--text-main); transition: all 0.2s; }
+        .context-card:hover { border-color: var(--accent-primary); background: rgba(255,255,255,0.05); }
+
+        .coping-card { background: rgba(255,255,255,0.03); border-radius: 20px; padding: 20px; margin: 16px 0; border: 1px solid var(--border-color); }
+        .coping-section { margin-bottom: 16px; }
+        .coping-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-primary); font-weight: 700; margin-bottom: 6px; }
+        .coping-content { font-size: 15px; line-height: 1.5; color: #e2e8f0; }
+
+        .test-question { font-size: 17px; font-weight: 600; margin-bottom: 20px; line-height: 1.4; color: var(--text-main); }
         .test-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
-        .test-option { background: white; padding: 18px; border-radius: 16px; font-size: 16px; cursor: pointer; border: 1.5px solid #f0e6ff; }
-        .test-option.selected { background: #f3e8ff; border-color: #8b5cf6; }
-        .progress-bar { height: 6px; background: #f0e6ff; border-radius: 10px; margin: 24px 0 16px; }
-        .progress-fill { height: 100%; background: #8b5cf6; border-radius: 10px; width: 0%; transition: width 0.3s; }
-        .back-link { color: #1a1a1a; text-decoration: none; font-size: 16px; font-weight: 600; display: inline-block; margin-bottom: 20px; cursor: pointer; background: rgba(240,240,240,0.7); padding: 10px 20px; border-radius: 40px; }
-        .breath-circle { width: 140px; height: 140px; background: rgba(139, 92, 246, 0.15); border: 3px solid #8b5cf6; border-radius: 50%; margin: 30px auto; animation: breatheAnimation 16s infinite ease-in-out; display: flex; align-items: center; justify-content: center; color: #8b5cf6; font-weight: bold; }
-        @keyframes breatheAnimation { 0%, 25%, 100% { transform: scale(1); } 50%, 75% { transform: scale(1.4); } }
+        .test-option { background: rgba(255,255,255,0.02); padding: 16px; border-radius: 14px; font-size: 15px; cursor: pointer; border: 1px solid var(--border-color); color: var(--text-sub); transition: all 0.2s; }
+        .test-option.selected { background: rgba(163, 230, 53, 0.1); border-color: var(--accent-primary); color: var(--text-main); font-weight: 600; }
+
+        .progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; margin: 16px 0 24px; }
+        .progress-fill { height: 100%; background: var(--accent-primary); border-radius: 10px; width: 0%; transition: width 0.3s; }
+        
+        .back-link { color: var(--text-sub); font-size: 14px; font-weight: 600; display: inline-block; margin-bottom: 16px; cursor: pointer; }
+        .breath-circle { width: 120px; height: 120px; background: rgba(163, 230, 53, 0.05); border: 2px solid var(--accent-primary); border-radius: 50%; margin: 24px auto; animation: breatheAnimation 16s infinite ease-in-out; display: flex; align-items: center; justify-content: center; color: var(--accent-primary); font-weight: 700; box-shadow: 0 0 30px var(--accent-glow); }
+        @keyframes breatheAnimation { 0%, 25%, 100% { transform: scale(1); } 50%, 75% { transform: scale(1.3); } }
     </style>
 </head>
 <body>
 <div class="app-container"><div class="card" id="app">Загрузка...</div></div>
+
 <script>
-// Защищенная инициализация данных
-const STORAGE = {moodLogs:'kpt_mood_v5', testResults:'kpt_test_v5', journal:'kpt_journal_v5'};
-const MOODS = ['😢','😕','😐','🙂','😊'];
-const MV = {'😢':1,'😕':2,'😐':3,'🙂':4,'😊':5};
+const STORAGE = {moodLogs:'kpt_social_mood', testResults:'kpt_social_test', journal:'kpt_social_journal'};
+const MOODS = ['⚡','🫠','😐','🙂','🔥'];
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 function safeGet(key) {
-    try {
-        const data = localStorage.getItem(key);
-        return data ? JSON.parse(data) : [];
-    } catch (e) {
-        console.error("Ошибка доступа к хранилищу", e);
-        return [];
-    }
+    try { 
+        const data = localStorage.getItem(key); 
+        if (!data) return [];
+        let parsed = JSON.parse(data);
+        
+        // Авто-очистка для записей состояния старше 7 дней
+        if (key === STORAGE.moodLogs && Array.isArray(parsed)) {
+            const now = Date.now();
+            parsed = parsed.filter(item => !item.timestamp || (now - item.timestamp <= SEVEN_DAYS_MS));
+        }
+        return parsed; 
+    } 
+    catch (e) { return []; }
 }
 
 let ml = safeGet(STORAGE.moodLogs);
@@ -109,30 +132,38 @@ let tr = safeGet(STORAGE.testResults);
 let jn = safeGet(STORAGE.journal);
 let cm = '😐', ct = 'main', cq = 0, an = [];
 
-// Остальные данные (QC, EC, MC, TQ) остаются прежними
-const QC=[{id:'fear_call',title:'😰 Нежелание предлагать',context:'Страх перед звонком или предложением',thought:'«Я буду навязываться»',distortion:'Предсказание будущего',rational:'Я предлагаю решение. Узнаю потребность — это полезно в любом случае.',action:'Сделать один вдох и набрать номер. Считать до трёх.'},{id:'rejected',title:'💔 Отказ',context:'Только что отказали',thought:'«Я недостаточно хорош»',distortion:'Персонализация',rational:'Отказ — часть процесса. Лучшие специалисты слышат «нет» часто.',action:'Сказать вслух: «Это не про меня. Это про обстоятельства».'},{id:'anger',title:'😤 Гнев на клиента',context:'Злость после разговора',thought:'«Клиент тупой / меня не уважают»',distortion:'Чтение мыслей',rational:'Я не знаю его контекст. Моя ценность не зависит от его реакции.',action:'Сжать кулаки на 5 секунд и резко разжать. Повторить 3 раза.'},{id:'success',title:'🎯 Закрепление победы',context:'Успешная сделка',thought:'«Повезло, это случайность»',distortion:'Обесценивание позитива',rational:'Я сделал правильные шаги. Закрепляю: что именно сработало?',action:'Записать в заметки одну конкретную вещь, которая получилась хорошо.'},{id:'empty',title:'🔥 Перегрев',context:'Опустошение, выгорание',thought:'«Я больше не могу, это бессмысленно»',distortion:'Чёрно-белое мышление',rational:'Я устал — это сигнал к восстановлению, а не к выводам о себе.',action:'Выйти из приложения. 5 минут ничего не делать. Просто смотреть в окно.'},{id:'imposter',title:'👻 Кто я такой?',context:'Синдром самозванца',thought:'«Они поймут, что я ничего не знаю»',distortion:'Катастрофизация',rational:'Я обладаю уникальным опытом. Мои клиенты получают результат.',action:'Вспомнить одного клиента, которому реально помог.'},{id:'reject_streak',title:'📞 Полоса неудач',context:'После 5+ отказов подряд',thought:'«Сегодня ужасный день, я лузер»',distortion:'Сверхобобщение',rational:'Это временная полоса. Статистика вернётся к среднему.',action:'Сделать паузу на 15 минут. Полностью сменить деятельность.'}];
-const EC=[{id:'maslach_weakness',title:'🧠 Сбой системы',expert:'Кристина Маслах',context:'После смены с агрессивными клиентами чувствуете пустоту.',thought:'Выгорание — не слабость, а сигнал о сбое системы.',quote:'«Я нормально реагирую на ненормальные обстоятельства».',action:'Сказать себе: «Система дала сбой. Моя задача — сохранить себя».',duration:'1 мин'},{id:'maslach_control',title:'🎯 Зона контроля',expert:'Кристина Маслах',context:'Начальник полностью управляет вами. Вы марионетка.',thought:'Даже в жёсткой системе есть микро-зоны свободы.',quote:'«Я управляю одной мелочью прямо сейчас».',action:'Выбрать одно действие без согласования. Сделать.',duration:'5 мин'},{id:'nagoski_frozen',title:'❄️ Разморозка',expert:'Эмили Нагоски',context:'Клиент нагрубил, вы вежливо закрыли разговор, но напряжение осталось.',thought:'Стресс — физический цикл. Его нужно завершить телом.',quote:'«Я заморозил стресс. Его нужно выпустить телом».',action:'20 приседаний, тряска руками или 30 секунд шумного выдоха.',duration:'2 мин'},{id:'leiter_everywhere',title:'🌪️ Опора на угол',expert:'Майкл Лейтер',context:'Новый нереальный план. Нет контроля и справедливости.',thought:'Найди одну область из шести, где разрыв меньше, и опрись на неё.',quote:'«Я не могу починить всё. Но могу найти один угол, где ещё не всё сломалось».',action:'Найти область (нагрузка, контроль, вознаждение, сообщество, справедливость, ценности).',duration:'5 мин'},{id:'johnson_self',title:'🪞 Сборка себя',expert:'Джонсон',context:'Жёсткий скрипт, вы чувствуете себя роботом.',thought:'Выгорание — потеря связи с собой. Возвращать себя ритуалами.',quote:'«Я возвращаю себя маленькими кусочками. Главное — не "правильно", а "моё"».',action:'Микро-ритуал: любимая кружка, заправленная кровать.',duration:'2 мин'},{id:'chatterjee_biochem',title:'🧪 Топливо',expert:'Чаттерджи',context:'С утра аврал, взрываетесь на ровном месте.',thought:'Сначала биохимия — потом психология.',quote:'«Сначала я чиню биохимию — потом разбираюсь с мыслями».',action:'Выключить уведомления на час, съесть белок, выйти на улицу на 2 минуты.',duration:'5 мин'}];
-const MC=[{id:'box_breath',title:'📦 Квадрат дыхания',context:'Снижение острого стресса',action:'Вдох (4с) — Задержка (4с) — Выдох (4с) — Задержка (4с). Повтори цикл 4 раза.',type:'timer'},{id:'grounding',title:'🌍 Заземление 5-4-3-2-1',context:'Когда мысли улетают в тревогу',action:'Назови: 5 предметов, которые видишь; 4 звука; 3 ощущения в теле; 2 запаха; 1 вкус.',type:'text'},{id:'stoic_pause',title:'🏛️ Стоическая пауза',context:'Перед важным решением',action:'Спроси себя: «Зависит ли это от меня прямо сейчас?». Если нет — признай это и отпусти контроль.',type:'text'},{id:'shoulders',title:'🧘 Сброс зажима',context:'Телесная осознанность',action:'Замри. Почувствуй плечи. Опусти их на глубоком выдохе. Расслабь челюсть.',type:'text'}];
-const TQ=[{text:"Чувствуете ли вы скованность, зажимы в теле или что плечи постоянно напряжены?",scale:"stress",options:["Нет","Немного","Заметно","Сильно"]},{text:"Насколько трудно «отключиться» от рабочих мыслей вечером или в выходные?",scale:"stress",options:["Легко","Бывает сложно","Трудно","Почти невозможно"]},{text:"Как часто за последнюю неделю вы чувствовали раздражительность?",scale:"stress",options:["Редко","Иногда","Часто","Постоянно"]},{text:"Чувствуете ли вы себя опустошённым уже в начале рабочего дня?",scale:"stress",options:["Нет","Иногда","Часто","Каждый день"]},{text:"Ловите ли вы себя на мыслях «а что если...», прокручивая худшие сценарии?",scale:"anxiety",options:["Нет","Иногда","Часто","Постоянно"]},{text:"Бывают ли у вас приступы учащённого сердцебиения без видимой причины?",scale:"anxiety",options:["Никогда","Редко","Иногда","Часто"]},{text:"Трудно ли вам остановить поток тревожных мыслей?",scale:"anxiety",options:["Нет","Немного","Трудно","Очень трудно"]},{text:"Чувствуете ли вы страх перед возможным отказом до разговора?",scale:"anxiety",options:["Нет","Немного","Заметно","Сильно"]},{text:"Замечали ли вы, что стали более безразличным к коллегам?",scale:"burnout",options:["Нет","Немного","Заметно","Очень"]},{text:"Кажется ли вам, что всё, что вы делаете на работе — теряет смысл?",scale:"burnout",options:["Нет","Иногда","Часто","Постоянно"]},{text:"Ощущаете ли вы снижение своей эффективности как специалиста?",scale:"burnout",options:["Нет","Немного","Заметно","Сильно"]},{text:"Чувствуете ли вы, что работаете «на автомате», без эмоций?",scale:"burnout",options:["Нет","Иногда","Часто","Постоянно"]},{text:"Хочется ли вам после работы полностью изолироваться от всех?",scale:"burnout",options:["Нет","Иногда","Часто","Каждый день"]}];
+// Укажи свой логин в Telegram без символа @
+const TELEGRAM_USERNAME = 'Snixtwix';
+
+// Шпаргалки под социальную тревожность
+const QC = [
+    {id:'call_fear', title:'📞 Страх сделать звонок / заказать кофе', context:'Нужно заговорить с незнакомым человеком', thought:'«Я запутаюсь, ляпну глупость и покажусь странным»', rational:'Каждый день бариста и операторы слышат сотни заминок. Никто не будет запоминать мою паузу.', action:'Сделай вдох, опусти плечи и скажи первую фразу прямо на выдохе.'},
+    {id:'rejection', title:'💔 Страх прочитать "Нет" или молчание', context:'Написал первому / предложил встречу', thought:'«Он/она не отвечает, потому что со мной скучно»', rational:'У человека может быть завал на работе или свои проблемы. Чтение мыслей — ошибка.', action:'Убери телефон экраном вниз на 30 минут. Переключи фокус на фильм или прогулку.'},
+    {id:'spotlight', title:'👀 Кажется, что все на меня смотрят', context:'Зашел в новое место или компанию', thought:'«Все оценивают мой вид, позу и движения»', rational:'Эффект прожектора: каждый человек в комнате на 90% занят мыслями о самом себе.', action:'Найди в комнате 3 предмета синего цвета. Сними фокус с себя на окружение.'}
+];
+
+const MC = [
+    {id:'box_breath', title:'📦 Квадратное дыхание перед контактом', context:'Снижение пульса перед быстрым разговором', action:'Вдох (4с) — Задержка (4с) — Выдох (4с) — Задержка (4с). Повтори 3 раза.', type:'timer'},
+    {id:'grounding', title:'🌍 Техника «5-4-3-2-1»', context:'Когда паника перед выходом в общество', action:'Назови про себя: 5 предметов вокруг, 4 звука, 3 ощущения в теле, 2 запаха, 1 вкус.', type:'text'},
+    {id:'shoulders', title:'🧘 Сброс зажима с челюсти и плеч', context:'Телесный зажим при тревоге', action:'Резко подними плечи к ушам на 3 секунды, а затем с выдохом сбрось их вниз. Расслабь челюсть.', type:'text'}
+];
+
+// Тест социальной тревожности
+const TQ = [
+    {text:"Бывает ли у вас ощущение, что перед простым звонком или сообщением нужно морально готовиться?", scale:"social", options:["Редко / Никогда","Иногда","Часто","Постоянно"]},
+    {text:"Насколько комфортно вам первым инициировать диалог с незнакомым человеком?", scale:"social", options:["Легко","Немного неловко","Трудно","Очень страшно"]},
+    {text:"Долго ли вы прокручиваете в голове прошлые разговоры, выискивая свои ошибки?", scale:"anxiety", options:["Нет","Бывает иногда","Часто анализирую","Прокручиваю днями"]},
+    {text:"Возникает ли у вас мысли «я навязываюсь», если пишете кому-то первыми?", scale:"social", options:["Нет","Редко","Почти всегда","Всегда"]},
+    {text:"Проще ли вам отказаться от встречи/события, чем справляться с тревогой перед ней?", scale:"anxiety", options:["Нет","Иногда","Часто","Постоянно"]}
+];
 
 function svM(){try{localStorage.setItem(STORAGE.moodLogs,JSON.stringify(ml))}catch(e){}}
 function svT(){try{localStorage.setItem(STORAGE.testResults,JSON.stringify(tr))}catch(e){}}
-function svJ(){try{localStorage.setItem(STORAGE.journal,JSON.stringify(jn))}catch(e){}}
-function gtd(){return new Date().toISOString().split('T')[0]}
-function gld(n){const d=[];for(let i=n-1;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);d.push(t.toISOString().split('T')[0])}return d}
-function mfd(dt){return ml.find(l=>l.date===dt)?.mood||null}
-function nfd(dt){return ml.find(l=>l.date===dt)?.note||null}
-function mcc(m){if(!m)return'empty';const v=MV[m];if(v<=2)return'filled-red';if(v===3)return'filled-gray';if(v===4)return'filled-yellow';return'filled-green'}
-function cs(){if(!ml.length)return 0;const s=[...ml].sort((a,b)=>b.date.localeCompare(a.date));const today=gtd();const diff=Math.floor((new Date(today)-new Date(s[0].date))/86400000);if(diff>1)return 0;let st=0;for(let i=0;i<s.length;i++){const e=new Date(s[0].date);e.setDate(e.getDate()-i);if(s[i].date===e.toISOString().split('T')[0])st++;else break}return st}
-function ctr(){const d7=gld(7);const m=d7.map(d=>mfd(d)).filter(m=>m);if(m.length<3)return{direction:'stable',label:'Недостаточно данных',class:'trend-stable'};const mid=Math.floor(m.length/2);const a1=m.slice(0,mid).reduce((s,v)=>s+MV[v],0)/mid;const a2=m.slice(mid).reduce((s,v)=>s+MV[v],0)/(m.length-mid);const diff=a2-a1;if(diff>0.5)return{direction:'up',label:'Растёт 📈',class:'trend-up'};if(diff<-0.5)return{direction:'down',label:'Снижается 📉',class:'trend-down'};return{direction:'stable',label:'Стабильно ➡️',class:'trend-stable'}}
-function gsw(s){if(s%10===1&&s%100!==11)return'день';if([2,3,4].includes(s%10)&&![12,13,14].includes(s%100))return'дня';return'дней'}
-function svMd(m){const t=gtd();const ex=ml.findIndex(l=>l.date===t);if(ex>=0)ml[ex].mood=m;else ml.push({date:t,mood:m,timestamp:new Date().toISOString()});ml.sort((a,b)=>b.date.localeCompare(a.date));svM();cm=m}
-function hmft(){return ml.some(l=>l.date===gtd())}
 
 window.switchTab=(t)=>{ct=t;if(t==='test'){cq=0;an=[]}ra()};
 
 function renderTabs(active){
-    const nav=[{id:'main',icon:'🏠',label:'Домик'},{id:'cards',icon:'📚',label:'Шпаргалки'},{id:'mindful',icon:'🧘',label:'Покой'},{id:'test',icon:'📋',label:'Тест'},{id:'journal',icon:'📊',label:'Дневник'}];
+    const nav=[{id:'main',icon:'⚡',label:'Состояние'},{id:'cards',icon:'📚',label:'Шпаргалки'},{id:'mindful',icon:'🧘',label:'Покой'},{id:'test',icon:'📋',label:'Тест'}];
     let html='<div class="tabs">';
     nav.forEach(t=>{html+=`<button class="tab ${active===t.id?'active':''}" onclick="switchTab('${t.id}')"><span>${t.icon}</span>${t.label}</button>`;});
     return html+'</div>';
@@ -144,133 +175,163 @@ function ra(){
     else if(ct==='cards')rcl();
     else if(ct==='mindful')rmindful();
     else if(ct==='test')rts();
-    else if(ct==='journal')rjs();
 }
 
 function rms(){
-    const today=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
-    const streak=cs();
-    const trend=ctr();
-    const last7=gld(7);
-    const dn=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
     let mb='';MOODS.forEach(m=>mb+=`<div class="mood-btn ${cm===m?'selected':''}" onclick="setMood('${m}')">${m}</div>`);
-    let wh='';last7.forEach(dt=>{
-        const m=mfd(dt);const hn=!!nfd(dt);const d=new Date(dt);const day=dn[(d.getDay()===0?6:d.getDay()-1)];const isToday=dt===gtd();
-        wh+=`<div class="day-cell"><div class="day-name">${day}</div><div class="day-mood ${mcc(m)}" style="${isToday?'border-width:3px;border-color:#8b5cf6;':''}">${m||'—'}${hn?'<span class="day-note-indicator"></span>':''}</div></div>`
-    });
+    
+    // Формируем список отметок за последние 7 дней (самые свежие сверху)
+    let historyHtml = '';
+    if (ml.length > 0) {
+        const recent = ml.slice().reverse();
+        let items = recent.map(item => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(255,255,255,0.02); border-radius:12px; margin-bottom:6px; border:1px solid var(--border-color);">
+                <span style="font-size:13px; color:var(--text-sub);">${item.date}</span>
+                <span style="font-size:20px;">${item.mood}</span>
+            </div>
+        `).join('');
+        historyHtml = `
+            <div style="margin-top:24px;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--accent-primary); margin-bottom:10px;">Динамика за 7 дней</div>
+                ${items}
+            </div>
+        `;
+    }
+
     document.getElementById('app').innerHTML=`${renderTabs('main')}
-    <div class="greeting-section"><div class="date-badge">${today}</div><h1>Привет 👋</h1><div class="subhead">Как ты сейчас?</div></div>
+    <div class="date-badge">Будь в потоке</div>
+    <h1>Как ты сегодня? 👋</h1>
     <div class="mood-picker">${mb}</div>
-    <button class="btn btn-success" onclick="saveCurrentMood()">${hmft()?'✏️ Обновить':'📝 Записать'}</button>
-    <div class="mood-calendar"><div class="calendar-title"><span>📅 Последние 7 дней</span></div><div class="week-grid">${wh}</div></div>
-    <div class="streak-container"><div class="streak-badge">🔥 ${streak} ${gsw(streak)}</div><div class="trend-indicator ${trend.class}">${trend.label}</div></div>`;
+    <button class="btn btn-primary" onclick="saveCurrentMood()">Зафиксировать</button>
+    
+    <!-- Компактная плашка связи с Маратом -->
+    <div style="margin-top:16px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid var(--border-color); border-radius:16px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:20px;">🎓</span>
+            <span style="font-size:13px; font-weight:600; color:var(--text-main);">Есть вопрос?</span>
+        </div>
+        <a href="https://t.me/${TELEGRAM_USERNAME}" target="_blank" class="btn-telegram">
+            💬 Написать Марату
+        </a>
+    </div>
+
+    ${historyHtml}`;
 }
 
 window.setMood=(m)=>{cm=m;rms()};
-window.saveCurrentMood=()=>{svMd(cm);const b=document.querySelector('.btn-success');if(b){b.innerText='✅ Сохранено!';setTimeout(()=>rms(),600)}else rms()};
+window.saveCurrentMood=()=>{
+    const now = Date.now();
+    ml.push({
+        date: new Date().toLocaleDateString('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}), 
+        mood: cm,
+        timestamp: now
+    });
+    // Фильтруем список, оставляя только записи за последние 7 дней
+    ml = ml.filter(item => !item.timestamp || (now - item.timestamp <= SEVEN_DAYS_MS));
+    svM();
+    rms();
+};
 
 function rcl(){
     let qh='';QC.forEach(c=>qh+=`<div class="context-card" onclick="sqc('${c.id}')">${c.title}</div>`);
-    let eh='';EC.forEach(c=>eh+=`<div class="context-card" onclick="seci('${c.id}')">${c.title}</div>`);
     document.getElementById('app').innerHTML=`${renderTabs('cards')}
-    <h2>⚡ Скорая помощь</h2><div class="context-grid">${qh}</div><div class="divider"></div>
-    <h2>🏛️ Библиотека силы</h2><div class="context-grid">${eh}</div>`;
+    <h2>📚 Шпаргалки для общения</h2><div class="subhead">Алгоритмы самопомощи перед сложными контактами</div><div class="context-grid">${qh}</div>`;
+}
+
+window.sqc=(id)=>{
+    const c=QC.find(x=>x.id===id);
+    document.getElementById('app').innerHTML=`<span class="back-link" onclick="switchTab('cards')">← Назад к спискам</span>
+    <div class="coping-card">
+        <h2>${c.title}</h2>
+        <div class="coping-section" style="margin-top:16px;"><div class="coping-label">Контекст</div><div class="coping-content">${c.context}</div></div>
+        <div class="coping-section"><div class="coping-label">Ложная мысль</div><div class="coping-content">${c.thought}</div></div>
+        <div class="coping-section"><div class="coping-label">Рациональный ответ</div><div class="coping-content">${c.rational}</div></div>
+        <div class="coping-section"><div class="coping-label">⚡ Быстрое действие</div><div class="coping-content">${c.action}</div></div>
+    </div>`;
 }
 
 function rmindful(){
     let mh='';MC.forEach(c=>mh+=`<div class="context-card" onclick="smc('${c.id}')">${c.title}</div>`);
     document.getElementById('app').innerHTML=`${renderTabs('mindful')}
-    <h2>🧘 Покой</h2><div class="subhead">Простые способы вернуться в текущий момент</div><div class="context-grid">${mh}</div>`;
+    <h2>🧘 Покой и заземление</h2><div class="subhead">Снятие телесного напряжения перед разговором</div><div class="context-grid">${mh}</div>`;
 }
 
 window.smc=(id)=>{
     const c=MC.find(x=>x.id===id);
-    let extra=c.type==='timer'?'<div class="breath-circle">Дыши...</div>':'';
+    let extra=c.type==='timer'?'<div class="breath-circle">Дыши</div>':'';
     document.getElementById('app').innerHTML=`<span class="back-link" onclick="switchTab('mindful')">← Назад</span>
     <div class="coping-card"><h2>${c.title}</h2><div class="subhead">${c.context}</div>${extra}<div class="coping-content">${c.action}</div></div>`;
 };
 
-window.sqc=(id)=>{
-    const c=QC.find(x=>x.id===id);
-    document.getElementById('app').innerHTML=`<span class="back-link" onclick="switchTab('cards')">← Назад</span>
-    <div class="coping-card"><h2>${c.title}</h2><div class="coping-section"><div class="coping-label">Ситуация</div><div class="coping-content">${c.context}</div></div>
-    <div class="coping-section"><div class="coping-label">Авто-мысль</div><div class="coping-content">${c.thought}</div></div>
-    <div class="coping-section"><div class="coping-label">Ответ</div><div class="coping-content">${c.rational}</div></div>
-    <div class="coping-section"><div class="coping-label">⚡ Действие</div><div class="coping-content">${c.action}</div></div></div>
-    <button class="btn btn-primary" onclick="mch('${c.id}','${c.title}')">✅ Полезно</button>`;
-}
-
-window.seci=(id)=>{
-    const c=EC.find(x=>x.id===id);
-    document.getElementById('app').innerHTML=`<span class="back-link" onclick="switchTab('cards')">← Назад</span>
-    <div class="coping-card"><h2>${c.title}</h2><div class="expert-badge">${c.expert}</div><div class="coping-section"><div class="coping-label">Суть</div><div class="coping-content">${c.thought}</div></div>
-    <div class="coping-section"><div class="coping-label">🗣️ Фраза</div><div class="coping-quote">${c.quote}</div></div>
-    <div class="coping-section"><div class="coping-label">⚡ Действие</div><div class="coping-content">${c.action}</div></div></div>
-    <button class="btn btn-primary" onclick="mch('${c.id}','${c.title}')">✅ Полезно</button>`;
-}
-
-window.mch=(id,title)=>{
-    jn.unshift({type:'card',cardId:id,cardTitle:title,timestamp:new Date().toISOString()});
-    if(jn.length>50)jn.pop();svJ();
-    const b=document.querySelector('.btn-primary');if(b){b.innerText='✅ Сохранено!';b.style.background='#10b981';}
-}
-
-function rjs(){
-    const d30=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);d30.push(d.toISOString().split('T')[0])}
-    let hh='<div class="month-heatmap">';['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(d=>hh+=`<div style="text-align:center;font-size:11px;color:#888;">${d}</div>`);
-    const fd=new Date(d30[0]);let fdi=fd.getDay()===0?6:fd.getDay()-1;for(let i=0;i<fdi;i++)hh+='<div></div>';
-    d30.forEach(dt=>{const m=mfd(dt);const hn=!!nfd(dt);hh+=`<div class="heatmap-cell ${mcc(m)}" onclick="odn('${dt}')">${m||new Date(dt).getDate()}${hn?'<span style="position:absolute;bottom:2px;right:2px;width:6px;height:6px;background:#8b5cf6;border-radius:50%;"></span>':''}</div>`});
-    hh+='</div>';
-    let rc='';jn.filter(j=>j.type==='card').slice(0,5).forEach(c=>rc+=`<div style="background:white;padding:12px;border-radius:16px;margin-bottom:8px;"><strong>${c.cardTitle}</strong></div>`);
-    document.getElementById('app').innerHTML=`${renderTabs('journal')}<h2>📊 Дневник</h2>${hh}<div class="divider"></div><h3>📚 Недавно отработано</h3>${rc||'<p style="color:#888">Пусто</p>'}`;
-}
-
-window.odn=(dt)=>{
-    const m=mfd(dt)||'—';const en=nfd(dt)||'';
-    document.getElementById('app').innerHTML=`<span class="back-link" onclick="switchTab('journal')">← Назад</span><h2>${dt}</h2>
-    <div class="journal-note-section"><p>Настроение: ${m}</p><textarea id="dayNote" maxlength="150" placeholder="Что было сегодня?">${en}</textarea>
-    <button class="btn btn-primary" onclick="sdn('${dt}')">💾 Сохранить</button></div>`;
-}
-
-window.sdn=(dt)=>{const n=document.getElementById('dayNote').value.trim();const lg=ml.find(l=>l.date===dt);if(lg){lg.note=n||null;svM()}else{ml.push({date:dt,mood:'😐',note:n});svM()}switchTab('journal')};
-
 function rts(){
-    const lr=tr[tr.length-1];
-    let h=`${renderTabs('test')}<h2>📋 Тест</h2><div class="subhead">Узнай про стресс и выгорание</div>`;
-    if(lr)h+=`<div class="coping-card" style="font-size:14px;"><strong>Последний замер:</strong><br>Стресс: ${lr.stress.level}<br>Выгорание: ${lr.burnout.level}</div>`;
-    h+=`<button class="btn btn-primary" onclick="startTest()">🚀 Начать</button>`;
-    document.getElementById('app').innerHTML=h;
+    document.getElementById('app').innerHTML=`${renderTabs('test')}
+    <h2>📋 Экспресс-диагностика</h2>
+    <div class="subhead">Узнай, насколько сильно цифровая изоляция заблокировала твои навыки общения.</div>
+    <button class="btn btn-primary" onclick="startTest()">🚀 Начать тест (1 мин)</button>`;
 }
 
 window.startTest=()=>{cq=0;an=[];rq()};
+
 function rq(){
     if(cq>=TQ.length){clr();return}
     const q=TQ[cq];const p=(cq/TQ.length)*100;let o='';
     q.options.forEach((opt,i)=>o+=`<div class="test-option ${an[cq]===i?'selected':''}" onclick="so(${i})">${opt}</div>`);
     document.getElementById('app').innerHTML=`<div class="progress-bar"><div class="progress-fill" style="width:${p}%;"></div></div>
     <div class="test-question">${q.text}</div><div class="test-options">${o}</div>
-    <button class="btn btn-primary" onclick="nq()" ${an[cq]===undefined?'disabled style="opacity:0.5;"':''}>${cq===TQ.length-1?'📊 Результат':'Далее'}</button>`;
+    <button class="btn btn-primary" onclick="nq()" ${an[cq]===undefined?'disabled style="opacity:0.4;"':''}>${cq===TQ.length-1?'Завершить':'Дальше'}</button>`;
 }
 
 window.so=(i)=>{an[cq]=i;rq()};
 window.nq=()=>{cq++;rq()};
 
 function clr(){
-    let s=0,a=0,b=0,sm=0,am=0,bm=0;
-    TQ.forEach((q,i)=>{
-        const v=an[i]||0;const mx=q.options.length-1;
-        if(q.scale==='stress'){s+=v;sm+=mx}else if(q.scale==='anxiety'){a+=v;am+=mx}else{b+=v;bm+=mx}
-    });
-    const r={timestamp:new Date().toISOString(),stress:{score:Math.round((s/sm)*100),level:gl(Math.round((s/sm)*100))},anxiety:{score:Math.round((a/am)*100),level:gl(Math.round((a/am)*100))},burnout:{score:Math.round((b/bm)*100),level:gl(Math.round((b/bm)*100))}};
-    tr.push(r);svT();srs(r);
+    let total=0; an.forEach(v=>total+=v);
+    const max = TQ.length * 3;
+    const percent = Math.round((total/max)*100);
+    
+    let level = 'Низкий';
+    let text = 'Ты довольно свободно чувствуешь себя в живом контакте, зажимы минимальны.';
+    if(percent > 40 && percent <= 70) {
+        level = 'Умеренный';
+        text = 'Есть фоновый страх показаться глупым или навязчивым. Мозг включил режим защиты.';
+    } else if(percent > 70) {
+        level = 'Высокий';
+        text = 'Цифровая изоляция и страх отвержения сильно блокируют твои социальные навыки. Пора это менять.';
+    }
+    
+    tr.push({ date: new Date().toLocaleDateString('ru-RU'), score: percent, level: level });
+    svT();
+    
+    document.getElementById('app').innerHTML=`
+    <h2>📊 Твой результат</h2>
+    <div class="coping-card">
+        <div class="coping-label">Уровень социального барьера</div>
+        <div style="font-size:24px; font-weight:700; color:var(--accent-primary); margin:8px 0;">${level} (${percent}%)</div>
+        <div class="coping-content">${text}</div>
+    </div>
+    
+    <div style="margin-top:20px; text-align:center;">
+        <p style="font-size:14px; color:var(--text-sub); margin-bottom:12px;">Хочешь убрать этот зажим и научиться общаться свободно?</p>
+        <a href="https://t.me/${TELEGRAM_USERNAME}" target="_blank" class="btn-telegram" style="display:flex; padding:14px;">
+            <span>💬 Обсудить результат с Маратом</span>
+        </a>
+    </div>
+    
+    <button class="btn btn-outline" style="margin-top:16px;" onclick="switchTab('main')">Вернуться на главную</button>`;
 }
 
-function gl(p){if(p<25)return'Низкий';if(p<50)return'Умеренный';if(p<75)return'Высокий';return'Критический'}
-
-function srs(r){
-    document.getElementById('app').innerHTML=`<h2>📊 Результат</h2>
-    <div class="coping-card">Стресс: ${r.stress.level}<br>Тревога: ${r.anxiety.level}<br>Выгорание: ${r.burnout.level}</div>
-    <button class="btn btn-outline" onclick="switchTab('main')">🏠 В домик</button>`;
+// Офлайн-кэш для запуска PWA
+if ('serviceWorker' in navigator) {
+    const swCode = `
+        const CACHE_NAME = 'kpt-app-v6';
+        self.addEventListener('install', (e) => { self.skipWaiting(); });
+        self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
+        self.addEventListener('fetch', (e) => {
+            e.respondWith(caches.match(e.request).then((res) => res || fetch(e.request)));
+        });
+    `;
+    const blob = new Blob([swCode], { type: 'text/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
 }
 
 ra();
